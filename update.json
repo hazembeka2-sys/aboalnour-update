@@ -1,10 +1,7 @@
 {
-  "versionCode": 28,
-  "version": "2.8",
-  "versionName": "2.8",
-  "apkUrl": "https://www.mediafire.com/file/kf3gdnlgoqubkkz/AbuAlnour+TV_2.8.apk/file",
-  "changelog": "🔊 أذان أثناء المشاهدة للتذكير بوقت الصلاة، حسب توقيت عدد كبير من المدن، مع ثيمات أجمل. 🎵 أغاني التحرير بكبسة مطوّلة على الساعة وتشتغل بالخلفية، وغيرها الكثير.",
-  "notes": "🔊 أذان أثناء المشاهدة للتذكير بوقت الصلاة، حسب توقيت عدد كبير من المدن، مع ثيمات أجمل. 🎵 أغاني التحرير بكبسة مطوّلة على الساعة وتشتغل بالخلفية، وغيرها الكثير.",
-  "forceUpdate": false,
-  "minVersion": 1
+  "versionCode": 29,
+  "versionName": "2.9",
+  "apkUrl": "https://github.com/hazembeka2-sys/aboalnour-update/releases/download/v2.9/AbuAlnour_TV_2.9.apk",
+  "changelog": "2.9 Mini Fast - تفعيل الاذان الصح - عرض جديد للمسلسلات والافلام - اصلاح الراديو وصوت المباراة",
+  "forceUpdate": false
 }
