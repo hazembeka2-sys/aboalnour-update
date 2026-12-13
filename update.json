@@ -1,8 +1,10 @@
 {
-  "{
   "version": "2.9",
   "versionCode": 29,
-  "apk_url": "https://www.mediafire.com/file/XXXXXX/AbuAlnour-TV-2.9.apk/file",
-  "download_url": "https://www.mediafire.com/file/XXXXXX/AbuAlnour-TV-2.9.apk/file",
-  "notes": "2.9 Mini Fast - تصليح الاذان والمباريات"
+  "versionName": "2.9",
+  "url": "https://www.mediafire.com/file/9tkp0cmx7ohjlsg/AbuAlnour_TV_2.9.apk/file",
+  "apk_url": "https://www.mediafire.com/file/9tkp0cmx7ohjlsg/AbuAlnour_TV_2.9.apk/file",
+  "download_url": "https://www.mediafire.com/file/9tkp0cmx7ohjlsg/AbuAlnour_TV_2.9.apk/file",
+  "apkUrl": "https://www.mediafire.com/file/9tkp0cmx7ohjlsg/AbuAlnour_TV_2.9.apk/file",
+  "notes": "2.9 Mini Fast - تصليح الاذان والمباريات المنتهية"
 }
