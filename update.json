@@ -1,7 +1,8 @@
 {
+  "{
+  "version": "2.9",
   "versionCode": 29,
-  "versionName": "2.9",
-  "apkUrl": "https://github.com/hazembeka2-sys/aboalnour-update/releases/download/v2.9/AbuAlnour_TV_2.9.apk",
-  "changelog": "2.9 Mini Fast - تفعيل الاذان الصح - عرض جديد للمسلسلات والافلام - اصلاح الراديو وصوت المباراة",
-  "forceUpdate": false
+  "apk_url": "https://www.mediafire.com/file/XXXXXX/AbuAlnour-TV-2.9.apk/file",
+  "download_url": "https://www.mediafire.com/file/XXXXXX/AbuAlnour-TV-2.9.apk/file",
+  "notes": "2.9 Mini Fast - تصليح الاذان والمباريات"
 }
