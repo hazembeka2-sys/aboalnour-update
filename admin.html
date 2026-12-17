@@ -16,7 +16,7 @@ label{color:#bae6fd}
 <body>
 <h2>توليد كود تفعيل</h2>
 <label>اسم الزبون</label>
-<input id="n" placeholder="مثال: أحمد - طرابلس">
+<input id="n" placeholder="مثال: نور">
 <label>اسم المستخدم</label>
 <input id="u" dir="ltr">
 <label>كلمة السر</label>
@@ -27,41 +27,55 @@ label{color:#bae6fd}
 <option value="6">6 شهور</option>
 <option value="12" selected>12 شهر</option>
 </select>
-<button onclick="gen()">توليد الكود</button>
+<button id="genBtn" type="button">توليد الكود</button>
 <label>الكود للزبون</label>
 <input id="codeOut" dir="ltr" readonly>
 <label>السطر اللي بينحط بـ codes.json</label>
 <textarea id="out" readonly></textarea>
-<button onclick="copyOut()">نسخ السطر</button>
+<button id="copyBtn" type="button">نسخ السطر</button>
 <script>
-function gen(){
-  var name=document.getElementById('n').value.trim();
-  var u=document.getElementById('u').value.trim();
-  var p=document.getElementById('p').value.trim();
-  var m=parseInt(document.getElementById('m').value);
-  if(!name||!u||!p){alert('عبي اسم الزبون واسم المستخدم وكلمة السر');return;}
-  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  function part(){var s='';for(var i=0;i<4;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
-  var code='ABU-'+part()+'-'+part();
-  var txt=u+'|'+p;
-  var key='AboAlnour2026Secret';
-  var bytes='';
-  for(var i=0;i<txt.length;i++){
-    bytes+=String.fromCharCode(txt.charCodeAt(i)^key.charCodeAt(i%key.length));
+document.getElementById('genBtn').onclick = function() {
+  try {
+    var name = document.getElementById('n').value.trim();
+    var u = document.getElementById('u').value.trim();
+    var p = document.getElementById('p').value.trim();
+    var months = parseInt(document.getElementById('m').value, 10);
+    if (!name || !u || !p) { alert('عبي اسم الزبون واسم المستخدم وكلمة السر'); return; }
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function part() {
+      var s = '';
+      for (var i = 0; i < 4; i++) {
+        s += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return s;
+    }
+    var code = 'ABU-' + part() + '-' + part();
+    var txt = u + '|' + p;
+    var key = 'AboAlnour2026Secret';
+    var bytes = '';
+    for (var i = 0; i < txt.length; i++) {
+      bytes += String.fromCharCode(txt.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    }
+    var data = btoa(bytes);
+    var d = new Date();
+    d.setMonth(d.getMonth() + months);
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    var expiry = d.getFullYear() + '-' + mm + '-' + dd;
+    var safeName = name.replace(/"/g, '');
+    var line = '{"name":"' + safeName + '","code":"' + code + '","data":"' + data + '","expiry":"' + expiry + '"}';
+    document.getElementById('codeOut').value = code;
+    document.getElementById('out').value = line;
+  } catch (e) {
+    alert('صار خطأ: ' + e.message);
   }
-  var data=btoa(bytes);
-  var d=new Date();
-  d.setMonth(d.getMonth()+m);
-  var expiry=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  document.getElementById('codeOut').value=code;
-  document.getElementById('out').value=JSON.stringify({name:name,code:code,data:data,[STRIPPED]
-}
-function copyOut(){
-  var t=document.getElementById('out');
+};
+document.getElementById('copyBtn').onclick = function() {
+  var t = document.getElementById('out');
   t.select();
   document.execCommand('copy');
   alert('اننسخ السطر');
-}
+};
 </script>
 </body>
 </html>
