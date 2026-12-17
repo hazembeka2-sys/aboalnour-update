@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abo Alnour - توليد كود</title>
 <style>
-body{font-family:sans-serif;background:#0b1220;color:#fff;padding:20px}
+body{font-family:sans-serif;background:#0b1e3a;color:#fff;padding:20px;max-width:500px;margin:auto}
 h2{text-align:center;color:#38bdf8}
-input,select,button,textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #38bdf8;background:#111c30;color:#fff;font-size:17px;box-sizing:border-box}
-button{background:#0284c7;font-weight:bold}
-textarea{height:130px;direction:ltr;text-align:left;font-size:13px}
+input,select,button,textarea{width:100%;padding:14px;margin:6px 0 14px;border-radius:10px;border:1px solid #38bdf8;font-size:17px;box-sizing:border-box}
+button{background:#0284c7;color:#fff;font-weight:bold;border:none}
+textarea{height:130px;direction:ltr;text-align:left}
 label{color:#bae6fd}
 </style>
 </head>
 <body>
 <h2>توليد كود تفعيل</h2>
+<label>اسم الزبون</label>
+<input id="n" placeholder="مثال: أحمد - طرابلس">
 <label>اسم المستخدم</label>
 <input id="u" dir="ltr">
 <label>كلمة السر</label>
@@ -26,37 +28,39 @@ label{color:#bae6fd}
 <option value="12" selected>12 شهر</option>
 </select>
 <button onclick="gen()">توليد الكود</button>
-<label>كود الزبون (ابعتو للزبون)</label>
-<input id="code" dir="ltr" readonly>
-<label>سطر codes.json (انسخو وحطو بالملف)</label>
+<label>الكود للزبون</label>
+<input id="codeOut" dir="ltr" readonly>
+<label>السطر اللي بينحط بـ codes.json</label>
 <textarea id="out" readonly></textarea>
 <button onclick="copyOut()">نسخ السطر</button>
 <script>
-const KEY="AboAlnour2026Secret";
-function enc(s){
- let r="";
- for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^KEY.charCodeAt(i%KEY.length));
- return btoa(r);
-}
 function gen(){
- const u=document.getElementById('u').value.trim();
- const p=document.getElementById('p').value.trim();
- const m=parseInt(document.getElementById('m').value);
- if(!u||!p){alert("حط اليوزر والباسورد");return;}
- const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
- let c="ABU-";
- for(let i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
- c+="-";
- for(let i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
- const d=new Date(); d.setMonth(d.getMonth()+m);
- const exp=d.toISOString().slice(0,10);
- document.getElementById('code').value=c;
- document.getElementById('out').value=JSON.stringify({code:c,data:enc(u+"|"+p),expiry:exp});
+  var name=document.getElementById('n').value.trim();
+  var u=document.getElementById('u').value.trim();
+  var p=document.getElementById('p').value.trim();
+  var m=parseInt(document.getElementById('m').value);
+  if(!name||!u||!p){alert('عبي اسم الزبون واسم المستخدم وكلمة السر');return;}
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function part(){var s='';for(var i=0;i<4;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
+  var code='ABU-'+part()+'-'+part();
+  var txt=u+'|'+p;
+  var key='AboAlnour2026Secret';
+  var bytes='';
+  for(var i=0;i<txt.length;i++){
+    bytes+=String.fromCharCode(txt.charCodeAt(i)^key.charCodeAt(i%key.length));
+  }
+  var data=btoa(bytes);
+  var d=new Date();
+  d.setMonth(d.getMonth()+m);
+  var expiry=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  document.getElementById('codeOut').value=code;
+  document.getElementById('out').value=JSON.stringify({name:name,code:code,data:data,[STRIPPED]
 }
 function copyOut(){
- const t=document.getElementById('out');t.select();
- navigator.clipboard.writeText(t.value);
- alert("اننسخ ✅");
+  var t=document.getElementById('out');
+  t.select();
+  document.execCommand('copy');
+  alert('اننسخ السطر');
 }
 </script>
 </body>
