@@ -23,6 +23,8 @@ label{color:#bae6fd}
 <input id="p" dir="ltr">
 <label>المدة</label>
 <select id="m">
+<option value="1d">تجربة 24 ساعة</option>
+<option value="1">شهر واحد</option>
 <option value="3">3 شهور</option>
 <option value="6">6 شهور</option>
 <option value="12" selected>12 شهر</option>
@@ -39,7 +41,7 @@ document.getElementById('genBtn').onclick = function() {
     var name = document.getElementById('n').value.trim();
     var u = document.getElementById('u').value.trim();
     var p = document.getElementById('p').value.trim();
-    var months = parseInt(document.getElementById('m').value, 10);
+    var duration = document.getElementById('m').value;
     if (!name || !u || !p) { alert('عبي اسم الزبون واسم المستخدم وكلمة السر'); return; }
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     function part() {
@@ -58,10 +60,21 @@ document.getElementById('genBtn').onclick = function() {
     }
     var data = btoa(bytes);
     var d = new Date();
-    d.setMonth(d.getMonth() + months);
-    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
-    var dd = ('0' + d.getDate()).slice(-2);
-    var expiry = d.getFullYear() + '-' + mm + '-' + dd;
+    var expiry;
+    if (duration === '1d') {
+      d.setDate(d.getDate() + 1);
+      var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+      var dd = ('0' + d.getDate()).slice(-2);
+      var hh = ('0' + d.getHours()).slice(-2);
+      var mi = ('0' + d.getMinutes()).slice(-2);
+      var ss = ('0' + d.getSeconds()).slice(-2);
+      expiry = d.getFullYear() + '-' + mm + '-' + dd + 'T' + hh + ':' + mi + ':' + ss;
+    } else {
+      d.setMonth(d.getMonth() + parseInt(duration, 10));
+      var mm2 = ('0' + (d.getMonth() + 1)).slice(-2);
+      var dd2 = ('0' + d.getDate()).slice(-2);
+      expiry = d.getFullYear() + '-' + mm2 + '-' + dd2;
+    }
     var safeName = name.replace(/"/g, '');
     var line = '{"name":"' + safeName + '","code":"' + code + '","data":"' + data + '","expiry":"' + expiry + '"}';
     document.getElementById('codeOut').value = code;
