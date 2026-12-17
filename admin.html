@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abo Alnour - توليد كود</title>
+<style>
+body{font-family:sans-serif;background:#0b1220;color:#fff;padding:20px}
+h2{text-align:center;color:#38bdf8}
+input,select,button,textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #38bdf8;background:#111c30;color:#fff;font-size:17px;box-sizing:border-box}
+button{background:#0284c7;font-weight:bold}
+textarea{height:130px;direction:ltr;text-align:left;font-size:13px}
+label{color:#bae6fd}
+</style>
+</head>
+<body>
+<h2>توليد كود تفعيل</h2>
+<label>اسم المستخدم</label>
+<input id="u" dir="ltr">
+<label>كلمة السر</label>
+<input id="p" dir="ltr">
+<label>المدة</label>
+<select id="m">
+<option value="3">3 شهور</option>
+<option value="6">6 شهور</option>
+<option value="12" selected>12 شهر</option>
+</select>
+<button onclick="gen()">توليد الكود</button>
+<label>كود الزبون (ابعتو للزبون)</label>
+<input id="code" dir="ltr" readonly>
+<label>سطر codes.json (انسخو وحطو بالملف)</label>
+<textarea id="out" readonly></textarea>
+<button onclick="copyOut()">نسخ السطر</button>
+<script>
+const KEY="AboAlnour2026Secret";
+function enc(s){
+ let r="";
+ for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^KEY.charCodeAt(i%KEY.length));
+ return btoa(r);
+}
+function gen(){
+ const u=document.getElementById('u').value.trim();
+ const p=document.getElementById('p').value.trim();
+ const m=parseInt(document.getElementById('m').value);
+ if(!u||!p){alert("حط اليوزر والباسورد");return;}
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let c="ABU-";
+ for(let i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+ c+="-";
+ for(let i=0;i<4;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+ const d=new Date(); d.setMonth(d.getMonth()+m);
+ const exp=d.toISOString().slice(0,10);
+ document.getElementById('code').value=c;
+ document.getElementById('out').value=JSON.stringify({code:c,data:enc(u+"|"+p),expiry:exp});
+}
+function copyOut(){
+ const t=document.getElementById('out');t.select();
+ navigator.clipboard.writeText(t.value);
+ alert("اننسخ ✅");
+}
+</script>
+</body>
+</html>
